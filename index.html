@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SISTEMA" />
+  <meta name="theme-color" content="#04070d" />
+  <title>SISTEMA – Life RPG v15</title>
+  <style>
+    :root {
+      --bg: #04070d;
+      --card: #0b1220;
+      --card-2: #0f172a;
+      --border: #1e293b;
+      --blue: #00b4ff;
+      --cyan: #38bdf8;
+      --purple: #8b5cf6;
+      --purple-light: #c4b5fd;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --safe-bottom: env(safe-area-inset-bottom, 14px);
+      --safe-top: env(safe-area-inset-top, 10px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 15% 5%, rgba(0, 180, 255, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.08), transparent 40%);
+      padding-top: calc(var(--safe-top) + 10px);
+      padding-bottom: calc(var(--safe-bottom) + 92px);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .eyebrow.blue { color: var(--cyan); }
+    .eyebrow.purple { color: var(--purple-light); }
+    .eyebrow.green { color: var(--green); }
+    .eyebrow.amber { color: var(--amber); }
+    .eyebrow.red { color: var(--red); }
+
+    h1.page-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--amber);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(11, 18, 32, 0.97));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .card.holo {
+      background: linear-gradient(160deg, rgba(0, 180, 255, 0.15), rgba(11, 18, 32, 0.96) 52%, rgba(0, 180, 255, 0.08));
+      border: 1px solid rgba(0, 180, 255, 0.45);
+      box-shadow: 0 0 26px rgba(0, 180, 255, 0.15), inset 0 0 22px rgba(0, 180, 255, 0.05);
+    }
+
+    .card.purple-holo {
+      background: linear-gradient(160deg, rgba(139, 92, 246, 0.16), rgba(11, 18, 32, 0.96) 55%);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.14);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      color: #031320;
+      box-shadow: 0 0 20px rgba(0, 180, 255, 0.35);
+    }
+    .btn-purple {
+      background: linear-gradient(90deg, #6d28d9, var(--purple));
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.3);
+    }
+    .btn-green {
+      background: linear-gradient(90deg, #059669, var(--green));
+      color: #022c22;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.3);
+    }
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--red);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+    .btn-sm {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 11px;
+      border-radius: 10px;
+    }
+
+    .view { display: none; animation: fadeIn 0.18s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Status compacto no topo da aba Sistema */
+    .rank-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      color: #031320;
+    }
+    .xp-bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--purple));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Cabeçalho da Missão */
+    .mission-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .alert-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #f8fafc;
+      box-shadow: 0 0 18px rgba(0, 180, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .mission-title {
+      font-size: 20px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 0.02em;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-color: rgba(255,255,255,0.6);
+      margin: 6px 0 14px;
+    }
+
+    /* Caixas clicáveis da Missão Diária (SEM botões - e +) */
+    .checklist-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .goal-box {
+      width: 100%;
+      background: rgba(4, 7, 13, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      color: var(--text);
+    }
+    .goal-box:active { transform: scale(0.99); }
+    .goal-box.done {
+      background: rgba(52, 211, 153, 0.1);
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.14);
+    }
+    .goal-box .g-left { display: flex; flex-direction: column; gap: 3px; }
+    .goal-box .g-name { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .goal-box .g-target { font-size: 12px; color: var(--cyan); font-weight: 600; }
+    .goal-box.done .g-target { color: var(--green); }
+    .goal-box .g-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .xp-tag { font-size: 12px; font-weight: 800; color: var(--amber); white-space: nowrap; }
+    .check-square {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: transparent;
+      font-weight: 900;
+      font-size: 18px;
+      transition: all 0.15s ease;
+    }
+    .goal-box.done .check-square {
+      background: var(--green);
+      border-color: var(--green);
+      color: #022c22;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .timer-digits { font-size: 23px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    .brt-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 180, 255, 0.16);
+      border: 1px solid rgba(0, 180, 255, 0.45);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Aba MISSÕES — Barra segmentada por ÍNDICE EXATO */
+    .seg-bar { display: flex; gap: 5px; width: 100%; }
+    .seg-bar .seg {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: #1e293b;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .seg-bar .seg.done {
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.55);
+    }
+
+    .period-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .period-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+    }
+
+    .ritual-item {
+      background: rgba(4, 7, 13, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .ritual-item:last-child { margin-bottom: 0; }
+    .ritual-item.done {
+      background: rgba(52, 211, 153, 0.09);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .ritual-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .ritual-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .circle-check {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      font-size: 16px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .ritual-item.done .circle-check,
+    .winter-session.done .circle-check {
+      background: var(--green);
+      border-color: var(--green);
+      color: #022c22;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+    }
+
+    /* Aba PORTAIS */
+    .portal-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+    .portal-card.rank-E { border-color: rgba(56, 189, 248, 0.45); }
+    .portal-card.rank-D { border-color: rgba(52, 211, 153, 0.45); }
+    .portal-card.rank-C { border-color: rgba(251, 191, 36, 0.45); }
+    .portal-card.rank-B { border-color: rgba(139, 92, 246, 0.55); }
+    .portal-card.rank-A { border-color: rgba(248, 113, 113, 0.55); }
+    .portal-card.rank-S { border-color: rgba(251, 191, 36, 0.85); }
+    .portal-card.cleared { opacity: 0.72; }
+    .portal-card-body { padding: 15px 15px 12px; }
+    .portal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .portal-rank-badge {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      display: inline-block;
+      margin-bottom: 5px;
+      background: rgba(56,189,248,0.18);
+      color: var(--cyan);
+    }
+    .rank-D .portal-rank-badge { background: rgba(52,211,153,0.18); color: var(--green); }
+    .rank-C .portal-rank-badge { background: rgba(251,191,36,0.18); color: var(--amber); }
+    .rank-B .portal-rank-badge { background: rgba(139,92,246,0.22); color: var(--purple-light); }
+    .rank-A .portal-rank-badge { background: rgba(248,113,113,0.2); color: var(--red); }
+    .rank-S .portal-rank-badge { background: rgba(251,191,36,0.28); color: #fde68a; }
+    .portal-title { font-size: 16px; font-weight: 800; }
+    .portal-desc { font-size: 12px; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
+    .portal-banner-svg {
+      width: 100%;
+      height: 82px;
+      display: block;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .portal-media-wrap {
+      padding: 0 15px 15px;
+    }
+    .portal-banner-img {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: block;
+      background: #070d1a;
+    }
+    .combat-art-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Aba WINTER */
+    .emblem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .emblem-box {
+      background: rgba(4, 7, 13, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.45;
+      transition: all 0.2s ease;
+    }
+    .emblem-box.unlocked {
+      opacity: 1;
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(0, 180, 255, 0.1);
+    }
+    .emblem-box .emb-name { font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1.2; }
+    .emblem-box.unlocked .emb-name { color: var(--text); }
+
+    .winter-session {
+      background: rgba(4, 7, 13, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .winter-session.done {
+      background: rgba(52, 211, 153, 0.09);
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    /* Aba PERFIL */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat-tile {
+      background: rgba(4, 7, 13, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-val { font-size: 16px; font-weight: 900; color: var(--text); }
+    .stat-lbl { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; text-transform: uppercase; }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    .history-row {
+      background: rgba(4, 7, 13, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .history-row .h-time { color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+    table.rank-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    table.rank-table th, table.rank-table td {
+      padding: 9px 6px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    table.rank-table th { color: var(--muted); font-size: 11px; font-weight: 700; }
+    table.rank-table tr.current td { color: var(--cyan); font-weight: 800; }
+
+    /* Onboarding */
+    .onboarding-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 120;
+      overflow-y: auto;
+      padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 28px);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(0,180,255,0.2), transparent 42%),
+        radial-gradient(circle at 80% 30%, rgba(139,92,246,0.16), transparent 40%);
+    }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      background: #04070d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .input:focus, .textarea:focus { border-color: var(--blue); }
+    .textarea { min-height: 88px; resize: vertical; font-family: monospace; font-size: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      flex: 1;
+      min-width: 88px;
+      background: #04070d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .chip.selected {
+      background: rgba(0, 180, 255, 0.16);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Combate no Portal */
+    .combat-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.96);
+      z-index: 180;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .combat-overlay.open { display: flex; }
+    .combat-box {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(6, 10, 18, 0.98));
+      border: 1px solid rgba(139, 92, 246, 0.55);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.25);
+      text-align: center;
+    }
+    .combat-art {
+      width: 100%;
+      max-width: 240px;
+      height: 165px;
+      margin: 10px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(139,92,246,0.18), rgba(4,7,13,0.85) 72%);
+      border: 1px solid rgba(56,189,248,0.25);
+      border-radius: 18px;
+    }
+    .hp-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+    .hp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      border-radius: 999px;
+    }
+    .hp-bar-fill.boss {
+      background: linear-gradient(90deg, #9333ea, #ef4444);
+    }
+    .combat-task {
+      background: rgba(0, 180, 255, 0.1);
+      border: 1px solid rgba(0, 180, 255, 0.4);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+    }
+    .combat-task .ct-label { font-size: 10px; font-weight: 800; color: var(--cyan); letter-spacing: 0.1em; }
+    .combat-task .ct-main { font-size: 16px; font-weight: 900; color: #ffffff; margin-top: 4px; }
+
+    /* Navegação inferior fixa (5 abas) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--safe-bottom) + 6px);
+      width: calc(100% - 20px);
+      max-width: 460px;
+      background: rgba(8, 14, 26, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 24px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      z-index: 60;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      border-radius: 16px;
+      padding: 8px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; }
+    .nav-btn.active {
+      color: var(--cyan);
+      background: rgba(0, 180, 255, 0.14);
+    }
+
+    /* Toast e Modais */
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(11, 18, 32, 0.97);
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 220;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.74);
+      z-index: 160;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid rgba(0,180,255,0.4);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- =========================================================
+       TELA INICIAL: DESPERTAR DO CAÇADOR (Backup SOMENTE AQUI)
+       ========================================================= -->
+  <div id="onboarding" class="onboarding-overlay hidden">
+    <div class="app-shell">
+      <div class="card holo">
+        <div class="mission-head" style="justify-content:flex-start;">
+          <div class="alert-ring">!</div>
+          <div>
+            <div class="eyebrow blue">DESPERTAR DO CAÇADOR</div>
+            <h2 style="font-size:21px;font-weight:900;margin-top:2px;">REGISTRO DE CAÇADOR</h2>
+          </div>
+        </div>
+        <p style="font-size:12px;color:#cbd5e1;line-height:1.45;margin-bottom:14px;">
+          Preencha seus dados para o Sistema calcular suas metas diárias e rituais iniciais.
+        </p>
+
+        <button type="button" class="btn btn-purple" id="btn-toggle-backup" style="margin-bottom:12px;">
+          JÁ TENHO UM CÓDIGO DE BACKUP
+        </button>
+        <div id="backup-restore-panel" class="hidden" style="background:rgba(4,7,13,0.8);border:1px solid rgba(139,92,246,0.45);border-radius:14px;padding:12px;margin-bottom:14px;">
+          <div class="eyebrow purple" style="margin-bottom:6px;">RESTAURAR CONTA (JSON)</div>
+          <textarea id="backup-json-input" class="textarea" placeholder="Cole seu código JSON de backup aqui..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-restore-backup" style="flex:1;">Restaurar</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-backup">Fechar</button>
+          </div>
+        </div>
+
+        <form id="onboarding-form">
+          <div class="field">
+            <label>Nome do Caçador</label>
+            <input id="f-name" class="input" type="text" placeholder="Ex.: ANTILHUX" required />
+          </div>
+
+          <div class="field">
+            <label>Sexo</label>
+            <div class="chip-group" data-field="sex">
+              <button type="button" class="chip selected" data-value="Masculino">Masculino</button>
+              <button type="button" class="chip" data-value="Feminino">Feminino</button>
+              <button type="button" class="chip" data-value="Outro">Outro</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label>Idade</label>
+              <input id="f-age" class="input" type="number" min="12" max="99" value="22" required />
+            </div>
+            <div class="field">
+              <label>Peso (kg)</label>
+              <input id="f-weight" class="input" type="number" step="0.1" min="30" max="250" value="70" required />
+            </div>
+            <div class="field">
+              <label>Altura (cm)</label>
+              <input id="f-height" class="input" type="number" min="120" max="230" value="175" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Objetivo</label>
+            <div class="chip-group" data-field="goal">
+              <button type="button" class="chip selected" data-value="Perder gordura">Perder gordura</button>
+              <button type="button" class="chip" data-value="Ganhar massa">Ganhar massa</button>
+              <button type="button" class="chip" data-value="Condicionamento">Condicionamento</button>
+              <button type="button" class="chip" data-value="Disciplina">Disciplina</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Nível</label>
+            <div class="chip-group" data-field="level">
+              <button type="button" class="chip selected" data-value="Iniciante">Iniciante</button>
+              <button type="button" class="chip" data-value="Intermediário">Intermediário</button>
+              <button type="button" class="chip" data-value="Avançado">Avançado</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Local de Treino</label>
+            <div class="chip-group" data-field="place">
+              <button type="button" class="chip selected" data-value="Em casa">Em casa</button>
+              <button type="button" class="chip" data-value="Academia">Academia</button>
+              <button type="button" class="chip" data-value="Ao ar livre">Ao ar livre</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:6px;">INICIAR DESPERTAR</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONTEÚDO PRINCIPAL (5 ABAS)
+       ========================================================= -->
+  <main class="app-shell">
+
+    <!-- ABA 1: SISTEMA -->
+    <section id="view-sistema" class="view active">
+      <div class="header-row">
+        <div>
+          <div class="eyebrow" id="sys-date-label">Dia 1 · 00:00 BRT</div>
+          <h1 class="page-title">Sistema</h1>
+        </div>
+        <div class="streak-pill" id="sys-streak-pill">🔥 0</div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span class="rank-pill" id="sys-rank-pill">RANK E</span>
+            <span style="font-size:14px;font-weight:900;margin-left:8px;" id="sys-level-label">Nível 1</span>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:var(--cyan);" id="sys-xp-label">0 / 120 XP</span>
+        </div>
+        <div class="xp-bar-track">
+          <div class="xp-bar-fill" id="sys-xp-bar" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="card holo">
+        <div class="mission-head">
+          <div class="alert-ring">!</div>
+          <div>
+            <div class="eyebrow" style="color:#f8fafc;">INFORMAÇÕES</div>
+            <div class="eyebrow" style="color:#f8fafc;font-size:15px;">DA MISSÃO</div>
+          </div>
+        </div>
+        <div class="mission-title">INICIAÇÃO DE CAÇADOR</div>
+
+        <div class="eyebrow blue" style="margin-bottom:6px;">OBJETIVOS DIÁRIOS (CLIQUE PARA CONCLUIR)</div>
+        <div class="checklist-grid" id="daily-goals-list"></div>
+
+        <button type="button" class="btn btn-primary" id="btn-complete-daily">CONCLUIR MISSÃO DIÁRIA (+50 XP)</button>
+
+        <div class="countdown-row">
+          <div class="timer-digits" id="countdown-sys">00:00:00</div>
+          <span class="brt-pill">ATÉ 00:00 BRT</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: MISSÕES -->
+    <section id="view-missoes" class="view">
+      <div class="header-row">
+        <div>
+          <div class="eyebrow blue">ROTINA DIÁRIA</div>
+          <h1 class="page-title">Missões</h1>
+        </div>
+        <button type="button" class="btn btn-purple btn-sm" id="btn-open-habit-modal">+ HÁBITO</button>
+      </div>
+
+      <div class="card holo">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="eyebrow blue">PROGRESSO POR ÍNDICE EXATO</span>
+          <span style="font-size:12px;font-weight:800;color:var(--green);" id="mis-total-count">0/0</span>
+        </div>
+        <div class="seg-bar" id="mis-top-seg-bar"></div>
+      </div>
+
+      <div id="missions-container"></div>
+    </section>
+
+    <!-- ABA 3: PORTAIS -->
+    <section id="view-portais" class="view">
+      <div class="header-row">
+        <div>
+          <div class="eyebrow purple">FENDAS DIMENSIONAIS</div>
+          <h1 class="page-title">Portais</h1>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reroll-portals">NOVOS PORTAIS</button>
+      </div>
+
+      <div class="card purple-holo">
+        <div class="eyebrow purple" id="portals-rank-info">2 RANK E + 1 RANK D</div>
+        <p style="font-size:12px;color:#cbd5e1;line-height:1.45;margin-top:4px;">
+          Cada portal possui <strong>2 fases</strong>: derrote a <strong>Horda</strong> primeiro e depois enfrente o <strong>Chefe Final</strong> para ganhar XP extra.
+        </p>
+      </div>
+
+      <div id="portals-container"></div>
+    </section>
+
+    <!-- ABA 4: WINTER -->
+    <section id="view-winter" class="view">
+      <div class="header-row">
+        <div>
+          <div class="eyebrow blue">PROTOCOLO DE INVERNO</div>
+          <h1 class="page-title">Winter Arc</h1>
+        </div>
+        <div class="streak-pill" style="border-color:rgba(56,189,248,0.5);color:var(--cyan);background:rgba(0,180,255,0.12);" id="winter-count-pill">0/6</div>
+      </div>
+
+      <div class="card holo">
+        <div class="eyebrow blue">EMBLEMAS DO PROTOCOLO</div>
+        <div class="emblem-grid" id="winter-emblems"></div>
+      </div>
+
+      <div style="font-size:16px;font-weight:900;margin:12px 0 10px;">Sessões Principais (+XP)</div>
+      <div id="winter-sessions-container"></div>
+    </section>
+
+    <!-- ABA 5: PERFIL -->
+    <section id="view-perfil" class="view">
+      <div class="header-row">
+        <div>
+          <div class="eyebrow" id="prof-subtitle">CAÇADOR DESPERTO</div>
+          <h1 class="page-title" id="prof-name">Caçador</h1>
+        </div>
+        <span class="rank-pill" id="prof-rank-badge" style="font-size:12px;padding:6px 12px;">RANK E</span>
+      </div>
+
+      <div class="card holo">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <div style="font-size:18px;font-weight:900;" id="prof-level-label">Nível 1</div>
+          <div style="font-size:12px;font-weight:700;color:var(--cyan);" id="prof-xp-label">0 / 120 XP</div>
+        </div>
+        <div class="xp-bar-track">
+          <div class="xp-bar-fill" id="prof-xp-bar" style="width:0%;"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-val" id="prof-total-xp">0</div>
+            <div class="stat-lbl">XP Total</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="prof-imc">--</div>
+            <div class="stat-lbl">IMC</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="prof-streak">0</div>
+            <div class="stat-lbl">Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="eyebrow blue">HISTÓRICO DO CAÇADOR</div>
+          <span style="font-size:11px;color:var(--muted);" id="history-count">0 registros</span>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow purple">ROTA DE RANKS (E → S)</div>
+        <table class="rank-table">
+          <thead>
+            <tr><th>Rank</th><th>Nível</th><th>Status</th></tr>
+          </thead>
+          <tbody id="rank-table-body"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+        <button type="button" class="btn btn-purple" id="btn-redo-onboarding">REFAZER QUESTIONÁRIO</button>
+        <button type="button" class="btn btn-danger" id="btn-reset-all">RESETAR DADOS</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: ADICIONAR HÁBITO -->
+  <div id="habit-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="eyebrow purple" style="margin-bottom:4px;">NOVO RITUAL</div>
+      <h3 style="font-size:18px;font-weight:900;margin-bottom:12px;">Adicionar Hábito</h3>
+      <form id="habit-form">
+        <div class="field">
+          <label>Título</label>
+          <input id="h-title" class="input" type="text" placeholder="Ex.: Ler 10 páginas" required />
+        </div>
+        <div class="field">
+          <label>Descrição</label>
+          <input id="h-desc" class="input" type="text" placeholder="Ex.: Livro ou artigo" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Período</label>
+            <select id="h-period" class="select">
+              <option value="MANHÃ">MANHÃ</option>
+              <option value="DIA">DIA</option>
+              <option value="NOITE">NOITE</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>XP</label>
+            <input id="h-xp" class="input" type="number" min="5" max="50" value="10" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Salvar</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-close-habit">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: COMBATE NO PORTAL (2 FASES) -->
+  <div id="combat-modal" class="combat-overlay">
+    <div class="combat-box" id="combat-box-content"></div>
+  </div>
+
+  <!-- MODAL: CONFIRMAR RESET -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-box" style="border-color:rgba(248,113,113,0.45);">
+      <div class="eyebrow red">ATENÇÃO</div>
+      <h3 style="font-size:18px;font-weight:900;margin:6px 0 8px;">Resetar todos os dados?</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">
+        Isso apagará seu perfil, XP, histórico e progresso salvo neste dispositivo.
+      </p>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-danger" id="btn-confirm-reset" style="flex:1;">Resetar</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-reset">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA (5 ABAS) -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button type="button" class="nav-btn active" data-tab="sistema">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"/></svg>
+      <span>SISTEMA</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="missoes">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span>MISSÕES</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="portais">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><ellipse cx="12" cy="12" rx="6" ry="9"/><ellipse cx="12" cy="12" rx="2.5" ry="5"/></svg>
+      <span>PORTAIS</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="winter">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+      <span>WINTER</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="perfil">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+      <span>PERFIL</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'sistema_life_rpg_v15';
+    const LEGACY_KEYS = ['sistema_life_rpg_v14', 'sistema_life_rpg', 'antilhux_rpg'];
+
+    const RANK_TABLE = [
+      { rank: 'E', minLv: 1, maxLv: 4, status: 'Início' },
+      { rank: 'D', minLv: 5, maxLv: 9, status: 'Desperto' },
+      { rank: 'C', minLv: 10, maxLv: 15, status: 'Veterano' },
+      { rank: 'B', minLv: 16, maxLv: 21, status: 'Elite' },
+      { rank: 'A', minLv: 22, maxLv: 29, status: 'Mestre' },
+      { rank: 'S', minLv: 30, maxLv: 999, status: 'Monarca' }
+    ];
+
+    const PORTAL_POOL = {
+      E: [
+        { id: 'pe-goblin', rank: 'E', name: 'Horda de Goblins', xp: 60, theme: '#38bdf8', accent: '#7dd3fc', art: 'goblin', img: 'watermarked_img_9712147011827389897.jpg', hordeName: 'Horda de Goblins', hordeTask: 'Faça 8 flexões', bossName: 'Líder Goblin', bossTask: '15 agachamentos + 20s de prancha' },
+        { id: 'pe-lobo', rank: 'E', name: 'Canídeos da Cripta', xp: 65, theme: '#8b5cf6', accent: '#c4b5fd', art: 'wolf', img: 'watermarked_img_7123822760729816843.jpg', hordeName: 'Canídeos da Cripta', hordeTask: 'Faça 12 agachamentos', bossName: 'Alfa das Sombras', bossTask: '25s de prancha + 10 flexões' },
+        { id: 'pe-slime', rank: 'E', name: 'Esgoto dos Slimes', xp: 55, theme: '#34d399', accent: '#6ee7b7', art: 'slime', hordeName: 'Enxame de Slimes', hordeTask: 'Faça 15 polichinelos', bossName: 'Lorde Slime', bossTask: '12 abdominais + 10 agachamentos' }
+      ],
+      D: [
+        { id: 'pd-orc', rank: 'D', name: 'Fortaleza dos Orcs', xp: 100, theme: '#ef4444', accent: '#fca5a5', art: 'goblin', img: 'watermarked_img_15516188870581152591.jpg', hordeName: 'Horda de Orcs', hordeTask: 'Faça 15 flexões', bossName: 'Guerreiro Orc', bossTask: '20 agachamentos + 30s de prancha' },
+        { id: 'pd-esqueleto', rank: 'D', name: 'Cripta dos Esqueletos', xp: 90, theme: '#94a3b8', accent: '#e2e8f0', art: 'skeleton', hordeName: 'Esqueletos de Ferro', hordeTask: 'Faça 12 flexões', bossName: 'Rei Esqueleto', bossTask: '20 abdominais + 15 agachamentos' },
+        { id: 'pd-lobo', rank: 'D', name: 'Floresta dos Lobos', xp: 95, theme: '#38bdf8', accent: '#bae6fd', art: 'wolf', hordeName: 'Lobos das Sombras', hordeTask: 'Faça 25 polichinelos', bossName: 'Lobo Alfa', bossTask: '35s de prancha + 12 flexões' }
+      ],
+      C: [
+        { id: 'pc-espectro', rank: 'C', name: 'Castelo Espectral', xp: 135, theme: '#8b5cf6', accent: '#c4b5fd', art: 'knight', hordeName: 'Cavaleiros Espectrais', hordeTask: 'Faça 15 flexões', bossName: 'Comandante Espectral', bossTask: '25 agachamentos + 40s de prancha' },
+        { id: 'pc-fogo', rank: 'C', name: 'Fenda das Brasas', xp: 140, theme: '#f97316', accent: '#fdba74', art: 'golem', hordeName: 'Elementais de Fogo', hordeTask: '30 polichinelos + 10 flexões', bossName: 'Titã de Magma', bossTask: '25 abdominais + 20 agachamentos' },
+        { id: 'pc-orc', rank: 'C', name: 'Fortaleza Orc', xp: 145, theme: '#34d399', accent: '#6ee7b7', art: 'goblin', hordeName: 'Guerreiros Orc', hordeTask: '20 agachamentos + 12 flexões', bossName: 'Chefe Orc', bossTask: '18 flexões + 45s de prancha' }
+      ],
+      B: [
+        { id: 'pb-titan', rank: 'B', name: 'Santuário do Titã', xp: 190, theme: '#8b5cf6', accent: '#ddd6fe', art: 'golem', hordeName: 'Sentinelas de Pedra', hordeTask: '25 agachamentos + 15 flexões', bossName: 'Titã de Pedra', bossTask: '20 flexões + 30 abdominais' },
+        { id: 'pb-shadow', rank: 'B', name: 'Catedral das Sombras', xp: 200, theme: '#38bdf8', accent: '#bae6fd', art: 'knight', hordeName: 'Assassinos da Névoa', hordeTask: '40 polichinelos + 15 flexões', bossName: 'Carrasco Sombrio', bossTask: '60s de prancha + 25 agachamentos' },
+        { id: 'pb-bone', rank: 'B', name: 'Catacumba Real', xp: 195, theme: '#f87171', accent: '#fecaca', art: 'skeleton', hordeName: 'Legião de Ossos', hordeTask: '25 abdominais + 15 flexões', bossName: 'Lorde Lich', bossTask: '30 agachamentos + 20 flexões' }
+      ],
+      A: [
+        { id: 'pa-monarca', rank: 'A', name: 'Abismo Rubro', xp: 260, theme: '#ef4444', accent: '#fca5a5', art: 'dragon', hordeName: 'Servos Dracônicos', hordeTask: '25 flexões + 30 agachamentos', bossName: 'Dragão das Cinzas', bossTask: '30 flexões + 60s de prancha' },
+        { id: 'pa-void', rank: 'A', name: 'Fissura do Vazio', xp: 270, theme: '#8b5cf6', accent: '#ddd6fe', art: 'knight', hordeName: 'Guardas do Vazio', hordeTask: '50 polichinelos + 20 flexões', bossName: 'Soberano do Vazio', bossTask: '40 abdominais + 30 agachamentos' },
+        { id: 'pa-frost', rank: 'A', name: 'Cidadela Glacial', xp: 255, theme: '#38bdf8', accent: '#e0f2fe', art: 'wolf', hordeName: 'Feras de Gelo', hordeTask: '30 agachamentos + 45s de prancha', bossName: 'Fenrir Glacial', bossTask: '25 flexões + 35 agachamentos' }
+      ],
+      S: [
+        { id: 'ps-dragao', rank: 'S', name: 'Trono do Monarca', xp: 380, theme: '#fbbf24', accent: '#fef08a', art: 'dragon', hordeName: 'Exército das Sombras', hordeTask: '30 flexões + 40 agachamentos', bossName: 'Monarca dos Dragões', bossTask: '40 flexões + 90s de prancha' },
+        { id: 'ps-knight', rank: 'S', name: 'Câmara do Juízo', xp: 400, theme: '#a855f7', accent: '#e9d5ff', art: 'knight', hordeName: 'Cavaleiros Finais', hordeTask: '60 polichinelos + 30 flexões', bossName: 'Deus da Guerra', bossTask: '50 abdominais + 40 agachamentos' },
+        { id: 'ps-titan', rank: 'S', name: 'Núcleo do Colosso', xp: 390, theme: '#ef4444', accent: '#fecaca', art: 'golem', hordeName: 'Colossos', hordeTask: '35 flexões + 40 abdominais', bossName: 'Arquiteto de Pedra', bossTask: '45 agachamentos + 90s de prancha' }
+      ]
+    };
+
+    const WINTER_EMBLEMS_SVG = {
+      cristal: '<svg width="34" height="34" viewBox="0 0 40 40" fill="none"><polygon points="20,2 34,12 29,34 11,34 6,12" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2"/><polygon points="20,7 28,15 20,30 12,15" fill="rgba(0,180,255,0.28)" stroke="#bae6fd" stroke-width="1.2"/></svg>',
+      fogo: '<svg width="34" height="34" viewBox="0 0 40 40" fill="none"><path d="M20 4C25 11 31 15 31 24C31 30.6 26.1 36 20 36C13.9 36 9 30.6 9 24C9 19 12 15 15 12C15 16 17 17 18 15C18.5 11 18 7 20 4Z" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="2"/><circle cx="20" cy="26" r="4.5" fill="#fbbf24"/></svg>',
+      escudo: '<svg width="34" height="34" viewBox="0 0 40 40" fill="none"><path d="M20 4L33 10V20C33 28 27 33 20 36C13 33 7 28 7 20V10L20 4Z" fill="rgba(139,92,246,0.18)" stroke="#8b5cf6" stroke-width="2"/><path d="M20 11V28M13 18H27" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round"/></svg>',
+      lamina: '<svg width="34" height="34" viewBox="0 0 40 40" fill="none"><path d="M28 5L35 12L16 31L9 31L9 24L28 5Z" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2"/><path d="M6 34L11 29" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/></svg>',
+      olho: '<svg width="34" height="34" viewBox="0 0 40 40" fill="none"><path d="M4 20C9 11 15 8 20 8C25 8 31 11 36 20C31 29 25 32 20 32C15 32 9 29 4 20Z" fill="rgba(0,180,255,0.14)" stroke="#00b4ff" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#00b4ff"/><circle cx="20" cy="20" r="2.2" fill="#e0f2fe"/></svg>',
+      coroa: '<svg width="34" height="34" viewBox="0 0 40 40" fill="none"><path d="M5 29L9 12L16 20L20 9L24 20L31 12L35 29H5Z" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="31" width="28" height="3" rx="1.5" fill="#fbbf24"/></svg>'
+    };
+
+    const WINTER_SESSIONS = [
+      { id: 'w1', title: 'Winter Arc Sessão 1', desc: 'Treino de força ou mobilidade', xp: 60, emblem: 'cristal', emblemName: 'Cristal Glacial' },
+      { id: 'w2', title: 'Winter Arc Sessão 2', desc: 'Foco profundo sem distrações', xp: 60, emblem: 'fogo', emblemName: 'Fogo Interior' },
+      { id: 'w3', title: 'Winter Arc Sessão 3', desc: 'Água e alimentação alinhadas', xp: 50, emblem: 'escudo', emblemName: 'Escudo do Foco' },
+      { id: 'w4', title: 'Winter Arc Sessão 4', desc: 'Disciplina noturna sem telas', xp: 45, emblem: 'lamina', emblemName: 'Lâmina Fria' },
+      { id: 'w5', title: 'Winter Arc Sessão 5', desc: 'Planejamento do próximo dia', xp: 40, emblem: 'olho', emblemName: 'Olho Sombrio' },
+      { id: 'w6', title: 'Winter Arc Sessão 6', desc: 'Consistência máxima do dia', xp: 80, emblem: 'coroa', emblemName: 'Coroa do Monarca' }
+    ];
+
+    function getCreatureSVG(type, isBoss, color) {
+      const glow = isBoss ? '#fbbf24' : color;
+      const scale = isBoss ? 'scale(1.1)' : 'scale(1)';
+      if (type === 'goblin') {
+        return '<svg width="150" height="135" viewBox="0 0 160 140" fill="none" style="transform:' + scale + '">' +
+          '<ellipse cx="80" cy="122" rx="46" ry="8" fill="' + glow + '" opacity="0.22"/>' +
+          '<path d="M40 52 L14 38 L34 68 Z" fill="#166534" stroke="' + glow + '" stroke-width="2"/>' +
+          '<path d="M120 52 L146 38 L126 68 Z" fill="#166534" stroke="' + glow + '" stroke-width="2"/>' +
+          '<circle cx="80" cy="64" r="34" fill="#15803d" stroke="' + glow + '" stroke-width="2.5"/>' +
+          '<path d="M56 58 L72 64 L56 66 Z" fill="#fef08a"/><path d="M104 58 L88 64 L104 66 Z" fill="#fef08a"/>' +
+          '<path d="M62 82 Q80 94 98 82" stroke="#052e16" stroke-width="4" stroke-linecap="round"/>' +
+          (isBoss ? '<path d="M54 34 L62 16 L80 28 L98 16 L106 34 Z" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>' : '') +
+          '</svg>';
+      }
+      if (type === 'slime') {
+        return '<svg width="150" height="135" viewBox="0 0 160 140" fill="none" style="transform:' + scale + '">' +
+          '<ellipse cx="80" cy="118" rx="50" ry="9" fill="' + glow + '" opacity="0.25"/>' +
+          '<path d="M32 108 C28 52, 54 28, 80 28 C106 28, 132 52, 128 108 C128 118, 32 118, 32 108 Z" fill="' + color + '" opacity="0.72" stroke="#e0f2fe" stroke-width="2"/>' +
+          '<circle cx="64" cy="70" r="7" fill="#04070d"/><circle cx="96" cy="70" r="7" fill="#04070d"/>' +
+          (isBoss ? '<path d="M56 29 L64 12 L80 24 L96 12 L104 29 Z" fill="#fbbf24"/>' : '') +
+          '</svg>';
+      }
+      if (type === 'skeleton') {
+        return '<svg width="150" height="135" viewBox="0 0 160 140" fill="none" style="transform:' + scale + '">' +
+          '<ellipse cx="80" cy="122" rx="40" ry="8" fill="' + glow + '" opacity="0.2"/>' +
+          '<path d="M46 60 C46 30, 114 30, 114 60 C114 82, 102 90, 98 94 L98 110 L62 110 L62 94 C58 90, 46 82, 46 60 Z" fill="#cbd5e1" stroke="' + glow + '" stroke-width="2.5"/>' +
+          '<circle cx="66" cy="66" r="10" fill="#04070d"/><circle cx="94" cy="66" r="10" fill="#04070d"/>' +
+          '<circle cx="66" cy="66" r="4" fill="' + (isBoss ? '#ef4444' : '#38bdf8') + '"/>' +
+          '<circle cx="94" cy="66" r="4" fill="' + (isBoss ? '#ef4444' : '#38bdf8') + '"/>' +
+          (isBoss ? '<path d="M50 32 L62 12 L80 26 L98 12 L110 32 Z" fill="#fbbf24"/>' : '') +
+          '</svg>';
+      }
+      if (type === 'wolf') {
+        return '<svg width="150" height="135" viewBox="0 0 160 140" fill="none" style="transform:' + scale + '">' +
+          '<polygon points="44,54 34,16 66,40" fill="#1e293b" stroke="' + glow + '" stroke-width="2.5"/>' +
+          '<polygon points="116,54 126,16 94,40" fill="#1e293b" stroke="' + glow + '" stroke-width="2.5"/>' +
+          '<polygon points="80,114 34,62 56,36 104,36 126,62" fill="#0f172a" stroke="' + glow + '" stroke-width="2.5"/>' +
+          '<path d="M56 62 L72 68 L56 72 Z" fill="' + glow + '"/><path d="M104 62 L88 68 L104 72 Z" fill="' + glow + '"/>' +
+          '</svg>';
+      }
+      if (type === 'golem') {
+        return '<svg width="150" height="135" viewBox="0 0 160 140" fill="none" style="transform:' + scale + '">' +
+          '<polygon points="44,44 80,22 116,44 126,86 98,114 62,114 34,86" fill="#334155" stroke="' + glow + '" stroke-width="3"/>' +
+          '<rect x="54" y="60" width="52" height="12" rx="4" fill="#04070d"/>' +
+          '<rect x="60" y="63" width="40" height="6" rx="3" fill="' + glow + '"/>' +
+          '</svg>';
+      }
+      if (type === 'knight') {
+        return '<svg width="150" height="135" viewBox="0 0 160 140" fill="none" style="transform:' + scale + '">' +
+          '<path d="M46 66 C46 28, 114 28, 114 66 L104 110 L80 120 L56 110 Z" fill="#1e1b4b" stroke="' + glow + '" stroke-width="2.5"/>' +
+          '<path d="M56 64 H104 L96 74 H64 Z" fill="#04070d"/>' +
+          '<circle cx="68" cy="69" r="3.5" fill="' + glow + '"/><circle cx="92" cy="69" r="3.5" fill="' + glow + '"/>' +
+          (isBoss ? '<path d="M80 28 V8" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>' : '') +
+          '</svg>';
+      }
+      return '<svg width="150" height="135" viewBox="0 0 160 140" fill="none" style="transform:' + scale + '">' +
+        '<path d="M22 30 L56 58 L38 80 Z" fill="#7f1d1d" stroke="' + glow + '" stroke-width="2"/>' +
+        '<path d="M138 30 L104 58 L122 80 Z" fill="#7f1d1d" stroke="' + glow + '" stroke-width="2"/>' +
+        '<polygon points="80,24 112,56 96,112 64,112 48,56" fill="#450a0a" stroke="' + glow + '" stroke-width="3"/>' +
+        '<path d="M60 64 L76 70 L62 74 Z" fill="#fde047"/><path d="M100 64 L84 70 L98 74 Z" fill="#fde047"/>' +
+        '</svg>';
+    }
+
+    function makePortalBanner(themeColor, accentColor, label) {
+      return '<svg class="portal-banner-svg" viewBox="0 0 420 82" preserveAspectRatio="xMidYMid slice">' +
+        '<rect width="420" height="82" fill="#070d1a"/>' +
+        '<ellipse cx="348" cy="41" rx="28" ry="36" fill="' + themeColor + '" opacity="0.22" stroke="' + accentColor + '" stroke-width="1.5"/>' +
+        '<ellipse cx="348" cy="41" rx="14" ry="24" fill="' + themeColor + '" opacity="0.35"/>' +
+        '<polygon points="0,82 88,28 166,64 252,20 330,82" fill="' + themeColor + '" opacity="0.16"/>' +
+        '<text x="16" y="60" fill="' + accentColor + '" font-size="11" font-weight="800" letter-spacing="1.6" font-family="-apple-system, sans-serif">' + label + '</text>' +
+        '</svg>';
+    }
+
+    function getBRTDateObj() {
+      const now = new Date();
+      return new Date(now.getTime() + now.getTimezoneOffset() * 60000 - 3 * 3600000);
+    }
+    function getBRTDateKey(d) {
+      const dt = d || getBRTDateObj();
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    }
+    function getBRTTimeStr() {
+      const d = getBRTDateObj();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    function getSecondsToMidnightBRT() {
+      const d = getBRTDateObj();
+      const end = new Date(d);
+      end.setHours(24, 0, 0, 0);
+      return Math.max(0, Math.floor((end - d) / 1000));
+    }
+    function formatHMS(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return h + ':' + m + ':' + s;
+    }
+
+    function defaultDailies(level, place) {
+      const mult = level === 'Avançado' ? 1.5 : (level === 'Intermediário' ? 1.2 : 1);
+      const km = level === 'Avançado' ? '2.5 km' : (level === 'Intermediário' ? '1.5 km' : '1.0 km');
+      const note = place === 'Academia' ? ' (ou máquina)' : '';
+      return [
+        { id: 'd1', name: 'Agachamento', target: Math.round(20 * mult) + ' reps' + note, xp: 20, done: false },
+        { id: 'd2', name: 'Abdominal', target: Math.round(15 * mult) + ' reps', xp: 15, done: false },
+        { id: 'd3', name: 'Flexão', target: Math.round(10 * mult) + ' reps', xp: 20, done: false },
+        { id: 'd4', name: 'Corrida / Cardio', target: km, xp: 25, done: false }
+      ];
+    }
+
+    function defaultMissions() {
+      return [
+        { id: 'm1', period: 'MANHÃ', title: 'Elixir do Despertar', desc: 'Beba 500ml de água ao acordar', xp: 5, done: false },
+        { id: 'm2', period: 'MANHÃ', title: 'Arrumar a cama', desc: 'Primeira vitória do dia', xp: 5, done: false },
+        { id: 'm3', period: 'MANHÃ', title: 'Alongamento rápido', desc: '5 minutos de mobilidade', xp: 10, done: false },
+        { id: 'm4', period: 'DIA', title: 'Caminhada ou escada', desc: '10 min de movimento', xp: 10, done: false },
+        { id: 'm5', period: 'DIA', title: 'Estudo concentrado', desc: '25 min sem celular', xp: 15, done: false },
+        { id: 'm6', period: 'NOITE', title: 'Sem telas 30 min antes', desc: 'Prepare a mente para o sono', xp: 10, done: false }
+      ];
+    }
+
+    function createDefaultState(profile) {
+      return {
+        version: 15,
+        profile: profile || null,
+        xp: 0,
+        streak: 0,
+        dayCount: 1,
+        lastDate: getBRTDateKey(),
+        dailyCompletedToday: false,
+        dailies: profile ? defaultDailies(profile.level, profile.place) : defaultDailies('Iniciante', 'Em casa'),
+        missions: defaultMissions(),
+        portals: { baseRank: 'E', list: [], cleared: [] },
+        winter: { done: [] },
+        history: []
+      };
+    }
+
+    function normalizeState(raw) {
+      const base = createDefaultState(raw && raw.profile ? raw.profile : null);
+      if (!raw || typeof raw !== 'object') return base;
+      const merged = Object.assign({}, base, raw);
+      merged.xp = Number(raw.xp || raw.totalXp || 0) || 0;
+      merged.streak = Number(raw.streak || 0) || 0;
+      merged.dayCount = Number(raw.dayCount || 1) || 1;
+      merged.lastDate = typeof raw.lastDate === 'string' ? raw.lastDate : base.lastDate;
+      merged.dailyCompletedToday = Boolean(raw.dailyCompletedToday);
+      merged.dailies = Array.isArray(raw.dailies) && raw.dailies.length
+        ? raw.dailies
+        : (Array.isArray(raw.dailyGoals) && raw.dailyGoals.length ? raw.dailyGoals : base.dailies);
+      merged.missions = Array.isArray(raw.missions) && raw.missions.length
+        ? raw.missions
+        : (Array.isArray(raw.rituals) && raw.rituals.length ? raw.rituals : base.missions);
+      merged.portals = raw.portals && typeof raw.portals === 'object'
+        ? {
+            baseRank: raw.portals.baseRank || 'E',
+            list: Array.isArray(raw.portals.list) ? raw.portals.list : [],
+            cleared: Array.isArray(raw.portals.cleared) ? raw.portals.cleared : []
+          }
+        : base.portals;
+      merged.winter = raw.winter && Array.isArray(raw.winter.done)
+        ? { done: raw.winter.done }
+        : { done: Array.isArray(raw.winterDone) ? raw.winterDone : [] };
+      merged.history = Array.isArray(raw.history) ? raw.history : [];
+      merged.version = 15;
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        const current = localStorage.getItem(STORAGE_KEY);
+        if (current) return normalizeState(JSON.parse(current));
+        for (let i = 0; i < LEGACY_KEYS.length; i++) {
+          const old = localStorage.getItem(LEGACY_KEYS[i]);
+          if (old) {
+            const migrated = normalizeState(JSON.parse(old));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        }
+      } catch (e) {}
+      return createDefaultState(null);
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    let activeTab = 'sistema';
+    let currentCombat = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+
+    function getLevelInfo(totalXp) {
+      let lv = 1;
+      let rem = Math.max(0, Number(totalXp) || 0);
+      let req = 120;
+      while (rem >= req && lv < 99) {
+        rem -= req;
+        lv++;
+        req = Math.round(120 + (lv - 1) * 45);
+      }
+      return { lv: lv, current: rem, req: req, pct: Math.min(100, Math.round((rem / req) * 100)) };
+    }
+
+    function getRankByLevel(lv) {
+      for (let i = RANK_TABLE.length - 1; i >= 0; i--) {
+        if (lv >= RANK_TABLE[i].minLv) return RANK_TABLE[i];
+      }
+      return RANK_TABLE[0];
+    }
+
+    function addXp(amount, label) {
+      const prevLv = getLevelInfo(state.xp).lv;
+      state.xp = Math.max(0, state.xp + amount);
+      const newLv = getLevelInfo(state.xp).lv;
+      if (amount > 0 && label) {
+        state.history.unshift({ text: label + ' (+' + amount + ' XP)', time: getBRTTimeStr() });
+        if (state.history.length > 50) state.history.pop();
+      }
+      if (newLv > prevLv) showToast('LEVEL UP! Nível ' + newLv);
+      else if (amount > 0) showToast('+' + amount + ' XP');
+    }
+
+    function checkDayRollover() {
+      if (!state.profile) return;
+      const today = getBRTDateKey();
+      if (state.lastDate && state.lastDate !== today) {
+        if (!state.dailyCompletedToday) state.streak = 0;
+        state.dayCount += 1;
+        state.lastDate = today;
+        state.dailyCompletedToday = false;
+        state.dailies = defaultDailies(state.profile.level, state.profile.place);
+        state.missions = state.missions.map(function (m) { return Object.assign({}, m, { done: false }); });
+        state.portals = { baseRank: getRankByLevel(getLevelInfo(state.xp).lv).rank, list: [], cleared: [] };
+        state.winter = { done: [] };
+        saveState();
+      }
+    }
+
+    function ensurePortals() {
+      const curRank = getRankByLevel(getLevelInfo(state.xp).lv).rank;
+      const order = ['E', 'D', 'C', 'B', 'A', 'S'];
+      const idx = order.indexOf(curRank);
+      const nextRank = idx < order.length - 1 ? order[idx + 1] : curRank;
+
+      if (state.portals.baseRank === curRank && Array.isArray(state.portals.list) && state.portals.list.length === 3) {
+        return { baseRank: curRank, nextRank: nextRank, list: state.portals.list };
+      }
+
+      const poolCur = PORTAL_POOL[curRank].slice();
+      const poolNext = PORTAL_POOL[nextRank].slice();
+      const pick = function (arr) { return arr.splice(Math.floor(Math.random() * arr.length), 1)[0]; };
+      let list;
+      if (curRank === 'E') {
+        // Garante os 3 portais principais com as imagens customizadas no Rank E
+        list = [poolCur[0], poolCur[1], poolNext[0]];
+      } else {
+        list = [pick(poolCur), pick(poolCur), curRank === 'S' ? pick(poolCur) : pick(poolNext)];
+      }
+      state.portals = { baseRank: curRank, list: list, cleared: [] };
+      saveState();
+      return { baseRank: curRank, nextRank: nextRank, list: list };
+    }
+
+    function render() {
+      const onboarding = document.getElementById('onboarding');
+      if (!state.profile) {
+        onboarding.classList.remove('hidden');
+        return;
+      }
+      onboarding.classList.add('hidden');
+
+      const info = getLevelInfo(state.xp);
+      const rankObj = getRankByLevel(info.lv);
+
+      // 1. ABA SISTEMA
+      document.getElementById('sys-date-label').textContent = 'Dia ' + state.dayCount + ' · ' + getBRTTimeStr() + ' BRT';
+      document.getElementById('sys-streak-pill').textContent = '🔥 ' + state.streak;
+      document.getElementById('sys-rank-pill').textContent = 'RANK ' + rankObj.rank;
+      document.getElementById('sys-level-label').textContent = 'Nível ' + info.lv;
+      document.getElementById('sys-xp-label').textContent = info.current + ' / ' + info.req + ' XP';
+      document.getElementById('sys-xp-bar').style.width = info.pct + '%';
+
+      const goalsEl = document.getElementById('daily-goals-list');
+      goalsEl.innerHTML = '';
+      state.dailies.forEach(function (g) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'goal-box' + (g.done ? ' done' : '');
+        btn.innerHTML =
+          '<div class="g-left"><span class="g-name">' + g.name + '</span><span class="g-target">' + g.target + '</span></div>' +
+          '<div class="g-right"><span class="xp-tag">+' + g.xp + '</span><span class="check-square">✓</span></div>';
+        btn.addEventListener('click', function () {
+          if (state.dailyCompletedToday) return;
+          g.done = !g.done;
+          if (g.done) addXp(g.xp, g.name);
+          else state.xp = Math.max(0, state.xp - g.xp);
+          saveState();
+          render();
+        });
+        goalsEl.appendChild(btn);
+      });
+
+      const allDone = state.dailies.every(function (g) { return g.done; });
+      const completeBtn = document.getElementById('btn-complete-daily');
+      if (state.dailyCompletedToday) {
+        completeBtn.textContent = 'MISSÃO CONCLUÍDA ✓';
+        completeBtn.className = 'btn btn-green';
+        completeBtn.disabled = true;
+      } else if (allDone) {
+        completeBtn.textContent = 'CONCLUIR MISSÃO DIÁRIA (+50 XP)';
+        completeBtn.className = 'btn btn-primary';
+        completeBtn.disabled = false;
+      } else {
+        completeBtn.textContent = 'MARQUE TODOS OS OBJETIVOS';
+        completeBtn.className = 'btn btn-ghost';
+        completeBtn.disabled = true;
+      }
+
+      // 2. ABA MISSÕES (Barra por ÍNDICE EXATO)
+      const doneTotal = state.missions.filter(function (m) { return m.done; }).length;
+      document.getElementById('mis-total-count').textContent = doneTotal + '/' + state.missions.length;
+      document.getElementById('mis-top-seg-bar').innerHTML = state.missions.map(function (m) {
+        return '<div class="seg' + (m.done ? ' done' : '') + '"></div>';
+      }).join('');
+
+      const mContainer = document.getElementById('missions-container');
+      mContainer.innerHTML = '';
+      ['MANHÃ', 'DIA', 'NOITE'].forEach(function (period) {
+        const items = state.missions.filter(function (m) { return m.period === period; });
+        if (!items.length) return;
+        const pDone = items.filter(function (m) { return m.done; }).length;
+        const card = document.createElement('div');
+        card.className = 'card';
+        const segs = items.map(function (m) { return '<div class="seg' + (m.done ? ' done' : '') + '"></div>'; }).join('');
+        card.innerHTML =
+          '<div class="period-head"><span class="period-title">' + period + '</span><span style="font-size:12px;font-weight:800;color:var(--muted);">' + pDone + '/' + items.length + '</span></div>' +
+          '<div class="seg-bar" style="margin-bottom:12px;">' + segs + '</div>' +
+          '<div class="period-items"></div>';
+        const listEl = card.querySelector('.period-items');
+        items.forEach(function (item) {
+          const row = document.createElement('div');
+          row.className = 'ritual-item' + (item.done ? ' done' : '');
+          row.innerHTML =
+            '<div><div class="ritual-title">' + item.title + '</div><div class="ritual-desc">' + item.desc + '</div></div>' +
+            '<div style="display:flex;align-items:center;gap:10px;"><span class="xp-tag">+' + item.xp + '</span><span class="circle-check">✓</span></div>';
+          row.addEventListener('click', function () {
+            item.done = !item.done;
+            if (item.done) addXp(item.xp, item.title);
+            else state.xp = Math.max(0, state.xp - item.xp);
+            saveState();
+            render();
+          });
+          listEl.appendChild(row);
+        });
+        mContainer.appendChild(card);
+      });
+
+      // 3. ABA PORTAIS
+      const pData = ensurePortals();
+      document.getElementById('portals-rank-info').textContent = pData.baseRank === 'S'
+        ? 'ROTAÇÃO ATUAL · 3 PORTAIS RANK S'
+        : 'ROTAÇÃO ATUAL · 2 RANK ' + pData.baseRank + ' + 1 RANK ' + pData.nextRank;
+      const pContainer = document.getElementById('portals-container');
+      pContainer.innerHTML = '';
+      pData.list.forEach(function (p) {
+        const isCleared = state.portals.cleared.indexOf(p.id) !== -1;
+        const isAbove = p.rank !== pData.baseRank;
+        const card = document.createElement('div');
+        card.className = 'portal-card rank-' + p.rank + (isCleared ? ' cleared' : '');
+        const bannerLabel = p.hordeName.toUpperCase() + ' // ' + p.bossName.toUpperCase();
+        const mediaHtml = p.img
+          ? '<div class="portal-media-wrap">' +
+              '<img class="portal-banner-img" src="' + p.img + '" alt="' + p.name + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" />' +
+              '<div style="display:none;border-radius:12px;overflow:hidden;border:1px solid var(--border);">' + makePortalBanner(p.theme, p.accent, bannerLabel) + '</div>' +
+            '</div>'
+          : makePortalBanner(p.theme, p.accent, bannerLabel);
+        card.innerHTML =
+          '<div class="portal-card-body">' +
+            '<div class="portal-top">' +
+              '<div><span class="portal-rank-badge">RANK ' + p.rank + (isAbove ? ' · ACIMA' : '') + '</span><div class="portal-title">' + p.name + '</div></div>' +
+              '<span class="xp-tag" style="font-size:14px;">+' + p.xp + ' XP</span>' +
+            '</div>' +
+            '<p class="portal-desc"><strong>Fase 1:</strong> ' + p.hordeName + ' → <strong>Chefe:</strong> ' + p.bossName + '</p>' +
+            '<button type="button" class="btn ' + (isCleared ? 'btn-green' : 'btn-purple') + '"' + (isCleared ? ' disabled' : '') + '>' +
+              (isCleared ? 'PORTAL LIMPO ✓' : 'ENTRAR') +
+            '</button>' +
+          '</div>' +
+          mediaHtml;
+        if (!isCleared) {
+          card.querySelector('button').addEventListener('click', function () {
+            currentCombat = { portal: p, phase: 1 };
+            renderCombat();
+            document.getElementById('combat-modal').classList.add('open');
+          });
+        }
+        pContainer.appendChild(card);
+      });
+
+      // 4. ABA WINTER (Limpo com emblemas SVG + XP)
+      const wDone = state.winter.done;
+      document.getElementById('winter-count-pill').textContent = wDone.length + '/' + WINTER_SESSIONS.length;
+      document.getElementById('winter-emblems').innerHTML = WINTER_SESSIONS.map(function (s) {
+        const un = wDone.indexOf(s.id) !== -1;
+        return '<div class="emblem-box' + (un ? ' unlocked' : '') + '">' + WINTER_EMBLEMS_SVG[s.emblem] + '<span class="emb-name">' + s.emblemName + '</span></div>';
+      }).join('');
+      const wContainer = document.getElementById('winter-sessions-container');
+      wContainer.innerHTML = '';
+      WINTER_SESSIONS.forEach(function (s) {
+        const isDone = wDone.indexOf(s.id) !== -1;
+        const row = document.createElement('div');
+        row.className = 'winter-session' + (isDone ? ' done' : '');
+        row.innerHTML =
+          '<div><div style="font-size:15px;font-weight:800;">' + s.title + '</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">' + s.desc + '</div></div>' +
+          '<div style="display:flex;align-items:center;gap:10px;"><span class="xp-tag">+' + s.xp + '</span><span class="circle-check">✓</span></div>';
+        row.addEventListener('click', function () {
+          const idx = state.winter.done.indexOf(s.id);
+          if (idx !== -1) {
+            state.winter.done.splice(idx, 1);
+            state.xp = Math.max(0, state.xp - s.xp);
+          } else {
+            state.winter.done.push(s.id);
+            addXp(s.xp, s.title);
+          }
+          saveState();
+          render();
+        });
+        wContainer.appendChild(row);
+      });
+
+      // 5. ABA PERFIL
+      const hM = (Number(state.profile.height) || 175) / 100;
+      const imc = ((Number(state.profile.weight) || 70) / (hM * hM)).toFixed(1);
+      document.getElementById('prof-name').textContent = state.profile.name || 'Caçador';
+      document.getElementById('prof-subtitle').textContent = (state.profile.goal || 'DISCIPLINA').toUpperCase() + ' · ' + (state.profile.level || 'INICIANTE').toUpperCase();
+      document.getElementById('prof-rank-badge').textContent = 'RANK ' + rankObj.rank;
+      document.getElementById('prof-level-label').textContent = 'Nível ' + info.lv;
+      document.getElementById('prof-xp-label').textContent = info.current + ' / ' + info.req + ' XP';
+      document.getElementById('prof-xp-bar').style.width = info.pct + '%';
+      document.getElementById('prof-total-xp').textContent = state.xp;
+      document.getElementById('prof-imc').textContent = imc;
+      document.getElementById('prof-streak').textContent = state.streak;
+
+      document.getElementById('history-count').textContent = state.history.length + ' registros';
+      document.getElementById('history-list').innerHTML = state.history.length
+        ? state.history.map(function (h) { return '<div class="history-row"><span>' + h.text + '</span><span class="h-time">' + h.time + '</span></div>'; }).join('')
+        : '<div style="font-size:12px;color:var(--muted);text-align:center;padding:10px;">Sem registros ainda.</div>';
+
+      document.getElementById('rank-table-body').innerHTML = RANK_TABLE.map(function (r) {
+        return '<tr class="' + (r.rank === rankObj.rank ? 'current' : '') + '"><td>' + r.rank + '</td><td>' + (r.maxLv > 100 ? '30+' : r.minLv + '–' + r.maxLv) + '</td><td>' + r.status + '</td></tr>';
+      }).join('');
+    }
+
+    function renderCombat() {
+      const box = document.getElementById('combat-box-content');
+      if (!currentCombat) return;
+      const p = currentCombat.portal;
+      const renderCombatVisual = function (isBoss) {
+        const svgFallback = getCreatureSVG(p.art, isBoss, p.theme);
+        if (p.img) {
+          return '<img class="combat-art-img" src="' + p.img + '" alt="' + (isBoss ? p.bossName : p.hordeName) + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
+                 '<div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">' + svgFallback + '</div>';
+        }
+        return svgFallback;
+      };
+      if (currentCombat.phase === 1) {
+        box.innerHTML =
+          '<div class="eyebrow blue">FASE 1 DE 2 · HORDA</div>' +
+          '<h3 style="font-size:21px;font-weight:900;margin-top:4px;">' + p.hordeName + '</h3>' +
+          '<div class="hp-bar-wrap"><div class="hp-bar-fill" style="width:100%;"></div></div>' +
+          '<div class="combat-art">' + renderCombatVisual(false) + '</div>' +
+          '<div class="combat-task"><div class="ct-label">EXERCÍCIO PARA VENCER A HORDA</div><div class="ct-main">' + p.hordeTask + '</div></div>' +
+          '<div style="display:flex;gap:8px;"><button type="button" class="btn btn-primary" id="cb-next" style="flex:1;">CONCLUIR FASE 1</button><button type="button" class="btn btn-ghost btn-sm" id="cb-exit">Sair</button></div>';
+        box.querySelector('#cb-next').addEventListener('click', function () {
+          currentCombat.phase = 2;
+          renderCombat();
+        });
+        box.querySelector('#cb-exit').addEventListener('click', function () {
+          document.getElementById('combat-modal').classList.remove('open');
+        });
+      } else if (currentCombat.phase === 2) {
+        box.innerHTML =
+          '<div class="eyebrow red">FASE 2 DE 2 · CHEFE FINAL</div>' +
+          '<h3 style="font-size:22px;font-weight:900;margin-top:4px;color:var(--amber);">' + p.bossName + '</h3>' +
+          '<div class="hp-bar-wrap"><div class="hp-bar-fill boss" style="width:100%;"></div></div>' +
+          '<div class="combat-art" style="border-color:rgba(251,191,36,0.45);">' + renderCombatVisual(true) + '</div>' +
+          '<div class="combat-task" style="border-color:rgba(251,191,36,0.5);background:rgba(251,191,36,0.1);"><div class="ct-label" style="color:var(--amber);">DESAFIO FINAL</div><div class="ct-main">' + p.bossTask + '</div></div>' +
+          '<div style="display:flex;gap:8px;"><button type="button" class="btn btn-purple" id="cb-win" style="flex:1;">DERROTAR CHEFE</button><button type="button" class="btn btn-ghost btn-sm" id="cb-exit">Sair</button></div>';
+        box.querySelector('#cb-win').addEventListener('click', function () {
+          if (state.portals.cleared.indexOf(p.id) === -1) {
+            state.portals.cleared.push(p.id);
+            addXp(p.xp, 'Portal ' + p.rank + ' limpo: ' + p.name);
+            saveState();
+          }
+          currentCombat.phase = 3;
+          renderCombat();
+          render();
+        });
+        box.querySelector('#cb-exit').addEventListener('click', function () {
+          document.getElementById('combat-modal').classList.remove('open');
+        });
+      } else {
+        box.innerHTML =
+          '<div class="eyebrow green">VITÓRIA</div>' +
+          '<h3 style="font-size:24px;font-weight:900;margin:6px 0;">PORTAL LIMPO!</h3>' +
+          '<div style="font-size:32px;font-weight:900;color:var(--amber);margin:12px 0;">+' + p.xp + ' XP</div>' +
+          '<p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Você venceu ' + p.hordeName + ' e ' + p.bossName + '.</p>' +
+          '<button type="button" class="btn btn-green" id="cb-close">VOLTAR</button>';
+        box.querySelector('#cb-close').addEventListener('click', function () {
+          document.getElementById('combat-modal').classList.remove('open');
+          currentCombat = null;
+        });
+      }
+    }
+
+    // Navegação entre abas
+    document.querySelectorAll('.nav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + activeTab); });
+        window.scrollTo(0, 0);
+      });
+    });
+
+    // Chips do questionário
+    const formChoices = { sex: 'Masculino', goal: 'Perder gordura', level: 'Iniciante', place: 'Em casa' };
+    document.querySelectorAll('.chip-group').forEach(function (group) {
+      const field = group.dataset.field;
+      group.querySelectorAll('.chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          group.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('selected'); });
+          chip.classList.add('selected');
+          formChoices[field] = chip.dataset.value;
+        });
+      });
+    });
+
+    // Backup SOMENTE no onboarding
+    document.getElementById('btn-toggle-backup').addEventListener('click', function () {
+      document.getElementById('backup-restore-panel').classList.toggle('hidden');
+    });
+    document.getElementById('btn-cancel-backup').addEventListener('click', function () {
+      document.getElementById('backup-restore-panel').classList.add('hidden');
+    });
+    document.getElementById('btn-restore-backup').addEventListener('click', function () {
+      try {
+        const raw = document.getElementById('backup-json-input').value.trim();
+        if (!raw) return showToast('Cole um JSON primeiro');
+        const data = JSON.parse(raw);
+        state = normalizeState(data);
+        if (!state.profile) {
+          state.profile = { name: data.name || 'CAÇADOR', sex: 'Masculino', age: 22, weight: 70, height: 175, goal: 'Perder gordura', level: 'Iniciante', place: 'Em casa' };
+        }
+        saveState();
+        showToast('Backup restaurado!');
+        render();
+      } catch (e) {
+        showToast('JSON inválido');
+      }
+    });
+
+    // Salvar questionário
+    document.getElementById('onboarding-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const profile = {
+        name: document.getElementById('f-name').value.trim() || 'CAÇADOR',
+        sex: formChoices.sex,
+        age: Number(document.getElementById('f-age').value) || 22,
+        weight: Number(document.getElementById('f-weight').value) || 70,
+        height: Number(document.getElementById('f-height').value) || 175,
+        goal: formChoices.goal,
+        level: formChoices.level,
+        place: formChoices.place
+      };
+      if (state.profile) {
+        state.profile = profile;
+        state.dailies = defaultDailies(profile.level, profile.place);
+      } else {
+        state = createDefaultState(profile);
+      }
+      saveState();
+      showToast('Caçador despertado!');
+      render();
+    });
+
+    // Concluir missão diária
+    document.getElementById('btn-complete-daily').addEventListener('click', function () {
+      if (state.dailyCompletedToday) return;
+      if (!state.dailies.every(function (g) { return g.done; })) return;
+      state.dailyCompletedToday = true;
+      state.streak += 1;
+      addXp(50, 'Missão diária concluída · Sequência ' + state.streak);
+      saveState();
+      render();
+    });
+
+    // Adicionar hábito
+    document.getElementById('btn-open-habit-modal').addEventListener('click', function () {
+      document.getElementById('habit-modal').classList.add('open');
+    });
+    document.getElementById('btn-close-habit').addEventListener('click', function () {
+      document.getElementById('habit-modal').classList.remove('open');
+    });
+    document.getElementById('habit-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.missions.push({
+        id: 'm-' + Date.now(),
+        period: document.getElementById('h-period').value,
+        title: document.getElementById('h-title').value.trim(),
+        desc: document.getElementById('h-desc').value.trim() || 'Ritual personalizado',
+        xp: Math.max(5, Math.min(50, Number(document.getElementById('h-xp').value) || 10)),
+        done: false
+      });
+      document.getElementById('habit-form').reset();
+      document.getElementById('habit-modal').classList.remove('open');
+      saveState();
+      showToast('Hábito adicionado!');
+      render();
+    });
+
+    // Novos Portais
+    document.getElementById('btn-reroll-portals').addEventListener('click', function () {
+      state.portals = { baseRank: '', list: [], cleared: [] };
+      ensurePortals();
+      showToast('Novos portais abertos!');
+      render();
+    });
+
+    // Refazer questionário e Reset
+    document.getElementById('btn-redo-onboarding').addEventListener('click', function () {
+      document.getElementById('f-name').value = (state.profile && state.profile.name) || '';
+      document.getElementById('onboarding').classList.remove('hidden');
+    });
+    document.getElementById('btn-reset-all').addEventListener('click', function () {
+      document.getElementById('confirm-modal').classList.add('open');
+    });
+    document.getElementById('btn-cancel-reset').addEventListener('click', function () {
+      document.getElementById('confirm-modal').classList.remove('open');
+    });
+    document.getElementById('btn-confirm-reset').addEventListener('click', function () {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        LEGACY_KEYS.forEach(function (k) { localStorage.removeItem(k); });
+      } catch (e) {}
+      state = createDefaultState(null);
+      document.getElementById('confirm-modal').classList.remove('open');
+      showToast('Dados apagados');
+      render();
+    });
+
+    function tick() {
+      checkDayRollover();
+      const el = document.getElementById('countdown-sys');
+      if (el) el.textContent = formatHMS(getSecondsToMidnightBRT());
+    }
+
+    window.onload = function () {
+      checkDayRollover();
+      render();
+      tick();
+      setInterval(tick, 1000);
+    };
+  </script>
+</body>
+</html>
